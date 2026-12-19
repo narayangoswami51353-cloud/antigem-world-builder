@@ -1,0 +1,196 @@
+{
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "description": "Combined 3D world pipeline: MapAnything scene capture, Hunyuan3D assets, Poly Haven assets, Blender world building, UniRig character rigging (with Blender Forge fallbacks).",
+  "icon": "icon.svg",
+  "id": "world-builder-3d",
+  "manifest_version": 3,
+  "mcp_tools": [
+    {
+      "description": "Check what is available on this device: Blender Forge files, saved external endpoints for Hunyuan3D/UniRig/MapAnything/Blender-MCP, and worldbuilder projects folder.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "wb_status"
+    },
+    {
+      "description": "Create a 3D world project spec (theme + character) under ~/worldbuilder/\u003cname\u003e/project.json and return the 5-stage pipeline plan.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "character_prompt": {
+            "description": "e.g. a brave warrior girl with a sword",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "style": {
+            "enum": [
+              "lowpoly",
+              "realistic",
+              "anime",
+              "stylized"
+            ],
+            "type": "string"
+          },
+          "theme": {
+            "description": "e.g. forest village, cyberpunk city, desert kingdom",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "theme",
+          "character_prompt"
+        ],
+        "type": "object"
+      },
+      "name": "wb_new_project"
+    },
+    {
+      "description": "Search Poly Haven public assets (HDRIs, textures, models). No API key needed.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "type": "integer"
+          },
+          "query": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "hdris",
+              "textures",
+              "models"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "wb_polyhaven_search"
+    },
+    {
+      "description": "Download one Poly Haven asset file (HDRI or texture) to ~/worldbuilder/assets/\u003casset_id\u003e/.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "asset_id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "hdri",
+              "texture"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "asset_id"
+        ],
+        "type": "object"
+      },
+      "name": "wb_polyhaven_download"
+    },
+    {
+      "description": "Queue a live-Blender job for Blender Forge Bridge 2.0 (only runs if Blender GUI with the Bridge add-on is open in the X11 desktop). Writes a .job.json into the bridge queue.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "height": {
+            "type": "integer"
+          },
+          "job_action": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "width": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "prompt"
+        ],
+        "type": "object"
+      },
+      "name": "wb_bridge_job"
+    },
+    {
+      "description": "Save your own server URL for an external service (hunyuan3d, unirig, mapanything, blender_mcp). Use for a PC on your network, cloud GPU, or a hosted MCP/HTTP server. Stored only on this device.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "service": {
+            "enum": [
+              "hunyuan3d",
+              "unirig",
+              "mapanything",
+              "blender_mcp"
+            ],
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "service",
+          "url"
+        ],
+        "type": "object"
+      },
+      "name": "wb_set_endpoint"
+    },
+    {
+      "description": "POST JSON to a previously saved external endpoint (service + path). Returns status and a truncated response. Use only with servers you trust.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "type": "object"
+          },
+          "path": {
+            "type": "string"
+          },
+          "service": {
+            "enum": [
+              "hunyuan3d",
+              "unirig",
+              "mapanything",
+              "blender_mcp"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "service"
+        ],
+        "type": "object"
+      },
+      "name": "wb_external_call"
+    },
+    {
+      "description": "List world projects under ~/worldbuilder/.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "wb_list_projects"
+    }
+  ],
+  "name": "3D World Builder",
+  "permissions": [
+    "antigemFiles",
+    "storage"
+  ],
+  "version": "1.0.1"
+}

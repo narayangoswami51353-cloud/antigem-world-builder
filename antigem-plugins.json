@@ -1,0 +1,13 @@
+{
+  "name": "3D World Builder (AntiGem)",
+  "plugins": [
+    {
+      "path": "world-builder-3d",
+      "id": "world-builder-3d",
+      "name": "3D World Builder",
+      "version": "1.0.1",
+      "description": "Combined pipeline: MapAnything scene capture, Hunyuan3D assets, Poly Haven assets, Blender world building, UniRig character rigging — with Blender Forge fallbacks on Android.",
+      "icon": "icon.svg"
+    }
+  ]
+}
